@@ -44,5 +44,5 @@ jobs:
       - name: Deploy sur render
         uses: johnbeynon/render-deploy-action@v0.0.8
         with:
-          service-id: srv-d5pi8b7gi27c73fo6u50
-          api-key: rnd_TWB1pR1UgqrBDe0R6URiOFyvp3fJ
+          service-id: $({SERVICE_ID})
+          api-key: $({API_KEY})
