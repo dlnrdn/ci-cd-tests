@@ -25,9 +25,14 @@ jobs:
       # On lance les tests
       - run: npm test
       # Render
+
+
+jobs:
+  build:
+    # On utilise l'Ubuntu latest pour la build
+    runs-on: ubuntu-latest
+    steps:
       - uses: ttskch/render-deploy@v1.0.0
         with:
-          api-key: rnd_fi3LKb5iXSAwoIDzN5Lj5TCoaS1r
+          api-key: rnd_8vdkz8C6cSzBYyZzKN3ZyGIDe2qE
           service-id: srv-d5pi8b7gi27c73fo6u50
-          interval: 20 # optional
-          timeout: 300 # optional
