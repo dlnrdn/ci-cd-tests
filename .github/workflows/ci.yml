@@ -1,37 +1,48 @@
 name: Ma première CI/CD
-
+ 
 on:
   push:
     branches: [main]
-
+ 
 jobs:
   build:
-    # On utilise l'Ubuntu latest pour la build
     runs-on: ubuntu-latest
-
+ 
     steps:
-      # On récupère le code via le git
+      # Récupération du dépôt
       - uses: actions/checkout@v3
-      # On utilise/install Node.js 20.x
+ 
+      # Installation de Node.js 20
       - name: Use Node.js 20.x
         uses: actions/setup-node@v3
         with:
           node-version: 20.x
           cache: 'npm'
-      # On installe les dépendances
+ 
+      # Installation des dépendances
       - run: npm ci
-      # On lance le linter
+ 
+      # Lint
       - run: npm run lint
-      # On lance les tests
+ 
+      # Tests
       - run: npm test
-      # Render
-
-
+ 
+      # - name: Deploy sur render
+      #   if: github.ref == 'refs/heads/main'
+      #   run: |
+  #     curl -X POST \
+  #       "https://api.render.com/deploy/srv-d5pi8ebuibrs73d155h0?key=BDAZJXL8sDE" \
+  #       -H "Content-Type: application/json" \
+  #       -d '{"clearCache":true}'
+#
+ 
   deploy:
-    # On utilise l'Ubuntu latest pour la build
+    needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: ttskch/render-deploy@v1.0.0
+      - name: Deploy sur render
+        uses: johnbeynon/render-deploy-action@v0.0.8
         with:
-          api-key: rnd_8vdkz8C6cSzBYyZzKN3ZyGIDe2qE
           service-id: srv-d5pi8b7gi27c73fo6u50
+          api-key: rnd_TWB1pR1UgqrBDe0R6URiOFyvp3fJ
