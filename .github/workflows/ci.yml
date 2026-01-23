@@ -54,6 +54,6 @@ jobs:
       - name: Notifs Discord
         uses: Ilshidur/action-discord@v2
         with:
-          service-id: $({ secrets.DISCORD_WEBHOOK_ID })
-          api-key: $({ secrets.DISCORD_WEBHOOK_TOKEN })
-           message: "📌 Nouveau push sur la branche **${{ github.ref_name }}** par **${{ github.actor }}**"
+          webhook_id: $({ secrets.DISCORD_WEBHOOK_ID })
+          webhook_token: $({ secrets.DISCORD_WEBHOOK_TOKEN })
+          message: "📌 Nouveau push sur la branche **${{ github.ref_name }}** par **${{ github.actor }}**"
