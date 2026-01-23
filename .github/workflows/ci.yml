@@ -50,8 +50,7 @@ jobs:
 
 
       - name: Notifs Discord
-        uses: Ilshidur/action-discord@v2
+        uses: bobbyhadz/discord-webhook@v2
         with:
-          webhook_id: $({ secrets.DISCORD_WEBHOOK_ID })
-          webhook_token: $({ secrets.DISCORD_WEBHOOK_TOKEN })
+          webhook-url: ${{ secrets.DISCORD_WEBHOOK_URL }}
           message: "📌 Nouveau push sur la branche **${{ github.ref_name }}** par **${{ github.actor }}**"
