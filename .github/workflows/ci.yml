@@ -48,10 +48,13 @@ jobs:
           api-key: $({ API_KEY })
 
 
-
       - name: Send Discord notification
-        run: |
-          curl -H "Content-Type: application/json" \
-          -X POST \
-          -d "{\"content\": \"📌 Nouveau push sur **${{ github.repository }}**\\n📍 Branche: **${{ github.ref_name }}**\\n👤 Par: **${{ github.actor }}**\\n🔗 Commit: https://github.com/${{ github.repository }}/commit/${{ github.sha }}\"}" \
-          ${{ secrets.DISCORD_WEBHOOK_URL }}
+        uses: peter-evans/webhook@v2
+        with:
+          url: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          method: POST
+          content_type: json
+          body: |
+            {
+              "content": "📌 Nouveau push sur **${{ github.repository }}**\n📍 Branche: **${{ github.ref_name }}**\n👤 Par: **${{ github.actor }}**\n🔗 Commit: https://github.com/${{ github.repository }}/commit/${{ github.sha }}"
+            }
