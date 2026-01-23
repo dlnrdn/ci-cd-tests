@@ -48,9 +48,7 @@ jobs:
           api-key: $({ API_KEY })
 
 
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
+
       - name: Notifs Discord
         uses: Ilshidur/action-discord@v2
         with:
