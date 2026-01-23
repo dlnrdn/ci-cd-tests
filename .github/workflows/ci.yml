@@ -49,8 +49,9 @@ jobs:
 
 
 
-      - name: Notifs Discord
-        uses: bobbyhadz/discord-webhook@v2
-        with:
-          webhook-url: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          message: "📌 Nouveau push sur la branche **${{ github.ref_name }}** par **${{ github.actor }}**"
+      - name: Send Discord notification
+        run: |
+          curl -H "Content-Type: application/json" \
+          -X POST \
+          -d "{\"content\": \"📌 Nouveau push sur **${{ github.repository }}**\\n📍 Branche: **${{ github.ref_name }}**\\n👤 Par: **${{ github.actor }}**\\n🔗 Commit: https://github.com/${{ github.repository }}/commit/${{ github.sha }}\"}" \
+          ${{ secrets.DISCORD_WEBHOOK_URL }}
