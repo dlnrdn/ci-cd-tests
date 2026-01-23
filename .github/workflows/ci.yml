@@ -27,7 +27,7 @@ jobs:
       # Render
       - uses: ttskch/render-deploy@v1.0.0
         with:
-          api-key: ${{ secrets.RENDER_API_KEY }}
-          service-id: ${{ secrets.RENDER_SERVICE_ID }}
+          api-key: rnd_fi3LKb5iXSAwoIDzN5Lj5TCoaS1r
+          service-id: srv-d5pi8b7gi27c73fo6u50
           interval: 20 # optional
           timeout: 300 # optional
