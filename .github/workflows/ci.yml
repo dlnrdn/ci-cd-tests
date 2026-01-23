@@ -48,7 +48,7 @@ jobs:
           api-key: $({ API_KEY })
 
 
-      - name: Discord Notification
-        uses: tenzin1308/discord-notification@v1.0.0
+      - name: Run Discord Webhook
+        uses: johnnyhuy/actions-discord-git-webhook@main
         with:
-          discord-webhook-url: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          webhook_url: ${{ secrets.DISCORD_WEBHOOK_URL }}
