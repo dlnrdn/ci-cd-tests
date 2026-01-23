@@ -54,7 +54,7 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
         with:
           args: |
-            😂 tete de neuille
-            Repo : ${{ github.repository }}
+            😂 Build terminé
+            Repository : ${{ github.repository }}
             Ref  : ${{ github.ref_name }}
  
