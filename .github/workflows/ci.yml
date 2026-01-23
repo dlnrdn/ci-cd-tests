@@ -27,7 +27,7 @@ jobs:
       # Render
 
 
-deploy:
+  deploy:
     # On utilise l'Ubuntu latest pour la build
     runs-on: ubuntu-latest
     steps:
